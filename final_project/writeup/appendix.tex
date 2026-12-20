@@ -1,0 +1,989 @@
+\documentclass[9pt,a4paper]{extarticle}
+
+% ============================================================
+% PACKAGES
+% ============================================================
+
+\usepackage[a4paper,top=0.65in,bottom=0.65in,left=0.75in,right=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{titlesec}
+\usepackage{etoolbox}
+\usepackage[font=small,skip=3pt]{caption}
+\captionsetup[figure]{position=top,skip=4pt}
+\usepackage{setspace}
+\setstretch{1.1}
+\titleformat{\section}
+    {\normalfont\fontsize{12}{14}\selectfont\bfseries}{\thesection}{1em}{}
+
+\titleformat{\subsection}
+    {\normalfont\fontsize{11}{13}\selectfont\bfseries}
+    {\thesubsection}{1em}{}
+
+\titleformat{\subsubsection}
+    {\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}
+
+\newif\ifcompactmath
+\compactmathtrue
+\newcommand{\compactdisplay}{%
+  \ifcompactmath
+    \small
+    \setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}%
+    \setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}%
+    \setlength{\abovedisplayshortskip}{2pt plus 2pt}%
+    \setlength{\belowdisplayshortskip}{3pt plus 2pt minus 1pt}%
+  \fi
+}
+\AtBeginEnvironment{equation}{\compactdisplay}
+\AtBeginEnvironment{equation*}{\compactdisplay}
+\AtBeginEnvironment{align}{\compactdisplay}
+\AtBeginEnvironment{align*}{\compactdisplay}
+
+\usepackage{enumitem}
+
+\titlespacing*{\section}{0pt}{1.5ex plus .3ex}{0.5ex}
+\titlespacing*{\subsection}{0pt}{1.2ex plus .2ex}{0.5ex}
+\titlespacing*{\subsubsection}{0pt}{1ex plus .2ex}{0.4ex}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,parsep=0pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\parskip}{6pt plus 0.5pt minus 0.5pt}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\setlength{\jot}{2pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 2pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}%
+}
+\usepackage{microtype}
+
+% ============================================================
+% COMMANDS
+% ============================================================
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sset}{\mathcal S}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Ahat}{\widehat{\mathcal A}}
+\newcommand{\qmin}{\underline q}
+\newcommand{\BG}{\bar B_G}
+\newcommand{\PF}{\mathcal P_F}
+\newcommand{\PB}{\mathcal P_B}
+\newcommand{\Lag}{\mathcal L}
+
+% ============================================================
+% TITLE
+% ============================================================
+
+
+\begin{document}
+\compactmathfalse
+\appendix
+\pagenumbering{arabic}
+\renewcommand{\thepage}{A-\arabic{page}}
+
+\section*{Appendix}
+\vspace{5mm}
+\numberwithin{equation}{section}
+
+\section{State-space reduction and natural borrowing limit}
+\label{app:state}
+
+\subsection{State-space reduction}
+
+The period budget constraint is
+\begin{align*}
+    c_t+d_t+m_t+f_t-b_t
+    =
+    R_Dd_{t-1}+R_Mm_{t-1}
+    +Rf_{t-1}-R_Lb_{t-1}+we_{j_t}n_t+\tau_t+T_{h_t}
+\end{align*}
+
+Define
+\[
+    q_t
+    :=
+    R_Dd_{t-1}+R_Mm_{t-1}
+    +Rf_{t-1}-R_Lb_{t-1}
+\]
+
+Given prices and transfers, inherited financial positions
+affect the household problem only through $q_t$, while
+the distribution of future exogenous shocks depends only
+on $s_t$. Hence the sufficient individual state is
+$x_t=(q_t,s_t)$.
+
+\subsection{Derivation of the natural borrowing limit}
+
+The lowest possible labor efficiency is $e_1$ and the
+lowest expenditure transfer is $T_1=-(1-p)H.$ Since $n\leq1$, the maximum disposable labor income in the
+worst shock state is
+\[
+    y_{\min}=we_1+\tau+T_1
+\]
+Assume $y_{\min}>0$ and $R_L>\max\{1,R,R_D,R_M\}$.
+To determine the maximum sustainable indebtedness,
+first derive an upper bound on the next-period payoff
+in the worst shock state, corresponding to the limiting
+case in which labor supply is maximized and all available
+resources are allocated to debt service
+($n=1$, $c,d,m,f\to0$):
+\begin{align}
+    q'
+    &=
+    R_Dd+R_Mm+Rf-R_Lb
+    \notag\\
+    &\leq
+    R_L(d+m+f-b)
+    \notag\\
+    &=
+    R_L(q+we_1n+\tau+T_1-c)
+    \notag\\
+    &<
+    R_L(q+y_{\min}),
+    \label{eq:worst-payoff}
+\end{align}
+where the first inequality follows from
+$R_L>\max\{R,R_D,R_M\}$ and $d,m,f\geq0$, while
+the strict inequality follows from $n\leq1$ and $c>0$. Under persistent worst shocks, the natural borrowing limit
+is the payoff at which this upper bound coincides with the
+current payoff (i.e., the household can only prevent its
+indebtedness from increasing by allocating its entire
+disposable income to debt service):
+\[
+    \qmin=R_L(\qmin+y_{\min}).
+\]
+Rearranging,
+\begin{equation}
+    \qmin
+    =-\frac{R_L}{R_L-1}y_{\min}.
+\end{equation}
+
+% ============================================================
+% B. HOUSEHOLD OPTIMALITY CONDITIONS
+% ============================================================
+
+\section{Derivation of household optimality conditions}
+\label{app:household}
+
+\subsection{Lagrangian}
+
+Let $\lambda$ and $\psi$ denote the multipliers associated
+with the budget constraint and the law of motion of the net financial payoff,
+respectively:
+\[
+    c+d+m+f-b=q+we_jn+\tau+T_h,
+    \qquad
+    q'=R_Dd+R_Mm+Rf-R_Lb.
+\]
+
+Let $\xi_d,\xi_m,\xi_f,\xi_b,\xi_n,\xi_1\geq0$ respectively denote the multipliers on
+\[
+    d\geq0,\quad
+    m\geq0,\quad
+    f\geq0,\quad
+    b\geq0,\quad
+    n\geq0,\quad
+    1-n\geq0.
+\]
+
+The constraints $c>0$, $\ell>0$ and $q'>\qmin$ are strict
+domain restrictions. At an attained regular optimum,
+they are locally slack and do not have associated
+nonzero Kuhn--Tucker multipliers.
+
+The Lagrangian is
+\begin{equation}\label{eq:full-lagrangian}
+\begin{aligned}
+    \Lag
+    ={}&
+    \frac{c^{1-\gamma}-1}{1-\gamma}
+    +
+    \chi\frac{\ell(d,m)^{1-\eta}-1}{1-\eta}
+    -
+    \varphi\frac{n^{1+\nu}}{1+\nu}+
+    \beta\sum_{s'\in\Sset}P_{s,s'}V(q',s')
+    \\
+    &+
+    \lambda
+    \left(
+        q+we_jn+\tau+T_h-c-d-m-f+b
+    \right)
+    \\
+    &+
+    \psi
+    \left(
+        R_Dd+R_Mm+Rf-R_Lb-q'
+    \right)
+    \\
+    &+
+    \xi_d d+\xi_m m+\xi_f f+\xi_b b
+    +\xi_n n+\xi_1(1-n).
+\end{aligned}
+\end{equation}
+
+\subsection{First-order conditions}
+
+Differentiating \eqref{eq:full-lagrangian} with respect
+to all choice variables gives
+\begin{align}
+    \frac{\partial\Lag}{\partial c}
+    &=
+    c^{-\gamma}-\lambda=0,
+    \label{eq:foc-c}
+    \\
+    \frac{\partial\Lag}{\partial d}
+    &=
+    \chi\ell^{-\eta}\ell_d
+    -\lambda+R_D\psi+\xi_d=0,
+    \label{eq:foc-d}
+    \\
+    \frac{\partial\Lag}{\partial m}
+    &=
+    \chi\ell^{-\eta}\ell_m
+    -\lambda+R_M\psi+\xi_m=0,
+    \label{eq:foc-m}
+    \\
+    \frac{\partial\Lag}{\partial f}
+    &=
+    -\lambda+R\psi+\xi_f=0,
+    \label{eq:foc-f}
+    \\
+    \frac{\partial\Lag}{\partial b}
+    &=
+    \lambda-R_L\psi+\xi_b=0,
+    \label{eq:foc-b}
+    \\
+    \frac{\partial\Lag}{\partial n}
+    &=
+    -\varphi n^\nu
+    +we_j\lambda+\xi_n-\xi_1=0,
+    \label{eq:foc-n}
+    \\
+    \frac{\partial\Lag}{\partial q'}
+    &=
+    \beta\sum_{s'\in\Sset}
+    P_{s,s'}V_q(q',s')-\psi=0.
+    \label{eq:foc-q}
+\end{align}
+
+Differentiating with respect to the equality-constraint
+multipliers recovers the two equality constraints:
+\begin{align}
+    \frac{\partial\Lag}{\partial\lambda}
+    &=
+    q+we_jn+\tau+T_h-c-d-m-f+b=0,
+    \\
+    \frac{\partial\Lag}{\partial\psi}
+    &=
+    R_Dd+R_Mm+Rf-R_Lb-q'=0.
+\end{align}
+
+Complementary slackness requires
+\begin{equation}\label{eq:full-cs}
+\begin{aligned}
+    \xi_d d&=0,
+    &
+    \xi_m m&=0,
+    &
+    \xi_f f&=0,
+    \\
+    \xi_b b&=0,
+    &
+    \xi_n n&=0,
+    &
+    \xi_1(1-n)&=0.
+\end{aligned}
+\end{equation}
+
+
+\subsection{Envelope condition}
+
+By the envelope theorem, at differentiability points of the value function,
+\begin{align*}
+    V_q(q,s)=
+    \frac{\partial\Lag}{\partial q}=\lambda=c(q,s)^{-\gamma}.
+\end{align*}
+
+Evaluating the envelope condition one period ahead gives
+\[
+    V_q(q',s')=c(q',s')^{-\gamma}.
+\]
+
+Substitution into \eqref{eq:foc-q} yields
+\begin{align*}
+    \psi=
+    \beta\sum_{s'\in\Sset}
+    P_{s,s'}c(q',s')^{-\gamma}.
+\end{align*}
+
+Define
+\begin{equation}
+    \A(q',s)
+    :=
+    \beta\sum_{s'\in\Sset}
+    P_{s,s'}c(q',s')^{-\gamma}.
+\end{equation}
+For an interior choice of $q'$, the first-order condition
+therefore implies $\psi=\A(q',s)$.
+
+\subsection{Liquid assets}
+
+Given $\ell
+    =
+    \left[(1-\omega)d^\rho+\omega m^\rho\right]^{1/\rho}$, differentiating with respect to deposits,
+\begin{align*}
+    \ell_d
+    &=
+    \frac{1}{\rho}
+    \left[(1-\omega)d^\rho+\omega m^\rho\right]^{1/\rho-1}
+    (1-\omega)\rho d^{\rho-1}
+    \\
+    &=
+    (1-\omega)\ell^{1-\rho}d^{\rho-1}
+    \\
+    &=
+    (1-\omega)
+    \left(\frac{\ell}{d}\right)^{1-\rho}\\
+    &=
+    (1-\omega)
+    \left(\frac{\ell}{d}\right)^{1/\epsilon}.
+\end{align*}
+
+Analogously, $\ell_m
+    =
+    \omega
+    \left(\frac{\ell}{m}\right)^{1/\epsilon}$ and conditional on strictly positive total liquidity $\lim_{d\downarrow0}\ell_d=+\infty$ and
+    $\lim_{m\downarrow0}\ell_m=+\infty$. Consequently, a regular optimum has $d>0$ and $m>0$. 
+    
+    By complementary slackness, $\xi_d=\xi_m=0$.
+Substituting $\lambda=c^{-\gamma}$ and $\psi=\A$
+into \eqref{eq:foc-d} and \eqref{eq:foc-m} gives
+\begin{equation}
+\begin{aligned}
+    c^{-\gamma}
+    &=
+    \chi\ell^{-\eta}\ell_d+R_D\A,
+    \\
+    c^{-\gamma}
+    &=
+    \chi\ell^{-\eta}\ell_m+R_M\A.
+\end{aligned}
+\end{equation}
+
+\subsection{Nonmonetary saving}
+
+From \eqref{eq:foc-f}
+\[
+   \xi_f=\lambda-R\psi.
+\]
+Hence
+\[
+    c^{-\gamma}-R\A\geq0, \qquad f(c^{-\gamma}-R\A)=0.
+\]
+
+
+Equivalently,
+\begin{equation}
+    \begin{cases}
+        c^{-\gamma}=R\A, & f>0,\\
+        c^{-\gamma}\geq R\A, & f=0.
+    \end{cases}
+\end{equation}
+
+\subsection{Borrowing}
+
+From \eqref{eq:foc-b},
+\[
+    \xi_b=R_L\psi-\lambda.
+\]
+
+Hence
+\[
+    R_L\A-c^{-\gamma}\geq0, \qquad b(R_L\A-c^{-\gamma})=0.
+\]
+
+Equivalently,
+\begin{equation}
+    \begin{cases}
+        c^{-\gamma}=R_L\A, & b>0,\\
+        c^{-\gamma}\leq R_L\A, & b=0.
+    \end{cases}
+\end{equation}
+
+\subsection{Labor supply}
+
+From \eqref{eq:foc-n},
+\[
+    -\varphi n^\nu
+    +we_jc^{-\gamma}
+    +\xi_n-\xi_1=0.
+\]
+\paragraph{Case 1: $n=0$.}
+
+Complementary slackness implies $\xi_1=0$.
+The first-order condition becomes
+\[
+    we_jc^{-\gamma}+\xi_n=0.
+\]
+Since $w>0$, $e_j>0$, $c>0$ and $\xi_n\geq0$,
+this equality cannot hold. Hence $n>0$ and $\xi_n=0$ at the optimum.
+
+\paragraph{Case 2: $0<n<1$.}
+
+Both labor constraints are slack, $\xi_n=\xi_1=0$. The first-order condition reduces to
+\[
+    \varphi n^\nu=we_jc^{-\gamma}.
+\]
+
+Solving for hours gives
+\[
+    n=
+    \left(\frac{we_j}{\varphi c^\gamma}\right)^{1/\nu}.
+\]
+
+\paragraph{Case 3: $n=1$.}
+
+The lower constraint is slack, so $\xi_n=0$.
+The first-order condition is
+\[
+    -\varphi+we_jc^{-\gamma}-\xi_1=0.
+\]
+
+Consequently,
+\[
+    \xi_1=we_jc^{-\gamma}-\varphi\geq0.
+\]
+
+Thus $n=1$ is optimal whenever
+\[
+    we_j\geq\varphi c^{\gamma}.
+\]
+
+Combining the interior and upper-corner conditions gives
+\begin{equation}
+    n(c,s)
+    =
+    \min\left\{
+        1,
+        \left(\frac{we_j}{\varphi c^\gamma}\right)^{1/\nu}
+    \right\}.
+\end{equation}
+
+The associated multipliers are
+\[
+    \xi_n=0,
+    \qquad
+    \xi_1=
+    \max\{0,we_jc^{-\gamma}-\varphi\}.
+\]
+
+% ============================================================
+% C. PORTFOLIO REGIMES
+% ============================================================
+
+\section{Characterization of household portfolio regimes}
+\label{app:regimes}
+
+\subsection{Mutual exclusivity of saving and borrowing}
+
+Suppose that $f>0$ and $b>0$ simultaneously.
+Complementary slackness would imply $\xi_f=\xi_b=0.$ Hence
+\[
+    c^{-\gamma}=R\A=R_L\A.
+\]
+
+Since $\A>0$, this requires
+$R=R_L$, contradicting $R_L>R$. Therefore, the household either borrows, saves in nonmonetary debt, or holds only liquid assets.
+\begin{equation} 
+    fb=0.
+\end{equation}
+
+\subsection{Analytical solution for liquidity demands}
+
+Fix a future payoff $q'$ and a current shock state $s$,
+so that $\A=\A(q',s)>0$ is given. Rearranging the
+first-order conditions for deposits and public money gives
+\begin{equation}\label{eq:k-m}
+    k_D=
+    \chi\ell^{-\eta}(1-\omega)
+    \left(\frac{\ell}{d}\right)^{1/\epsilon},
+    \qquad
+    k_M=
+    \chi\ell^{-\eta}\omega
+    \left(\frac{\ell}{m}\right)^{1/\epsilon},
+\end{equation}
+where
+\begin{equation}\label{eq:k-costs}
+    k_D=c^{-\gamma}-R_D\A,
+    \qquad
+    k_M=c^{-\gamma}-R_M\A.
+\end{equation}
+At an interior solution, both $k_D$ and $k_M$ are strictly
+positive, since they equal the respective marginal
+utilities of liquid asset holdings. Dividing the two first-order conditions yields
+\[
+    \frac{k_D}{k_M}
+    =
+    \frac{1-\omega}{\omega}
+    \left(\frac{m}{d}\right)^{1/\epsilon}.
+\]
+The optimal composition of the liquid portfolio is therefore
+\begin{equation}\label{eq:liquid-ratio}
+    \frac{d}{m}
+    =
+    \left(\frac{(1-\omega)k_M}{\omega k_D}\right)^\epsilon.
+\end{equation}
+
+Having established the optimal composition, the remaining
+task is to determine the scale of the liquid portfolio.
+Define the marginal utility of liquidity services as
+\[
+    K:=\chi\ell^{-\eta}.
+\]
+The first-order conditions imply
+\[
+    \frac{d}{\ell}
+    =
+    \left(\frac{(1-\omega)K}{k_D}\right)^\epsilon,
+    \qquad
+    \frac{m}{\ell}
+    =
+    \left(\frac{\omega K}{k_M}\right)^\epsilon.
+\]
+
+Dividing the CES liquidity aggregator raised to the power
+$\rho$ by $\ell^\rho$ gives
+\[
+    1=(1-\omega)\left(\frac{d}{\ell}\right)^\rho
+    +\omega\left(\frac{m}{\ell}\right)^\rho.
+\]
+Substituting the above expressions and using
+$\epsilon\rho=\epsilon-1$ yields
+\[
+    1=
+    K^{\epsilon-1}
+    \Big[(1-\omega)^\epsilon k_D^{1-\epsilon}
+    +\omega^\epsilon k_M^{1-\epsilon}\Big].
+\]
+Solving for $K$,
+\begin{equation}\label{eq:liquidity-index}
+    K=
+    \Big[(1-\omega)^\epsilon k_D^{1-\epsilon}
+    +\omega^\epsilon k_M^{1-\epsilon}\Big]^{\frac{1}{1-\epsilon}}.
+\end{equation}
+
+The complete analytical solution is therefore
+\begin{equation}\label{eq:liquidity-inversion}
+\left\{
+\begin{aligned}
+    \ell
+    &=
+    \left(\frac{\chi}{K}\right)^{1/\eta},
+    \\[2mm]
+    d
+    &=
+    \ell\left(\frac{(1-\omega)K}{k_D}\right)^\epsilon,
+    \\[2mm]
+    m
+    &=
+    \ell\left(\frac{\omega K}{k_M}\right)^\epsilon.
+\end{aligned}
+\right.
+\end{equation}
+
+Since $k_D$ and $k_M$ depend on consumption and the
+marginal continuation value, the corresponding demands
+can be expressed as
+\[
+    d=d(c;\A),
+    \qquad
+    m=m(c;\A).
+\]
+
+\subsection{Borrowing regime}
+Given $q'$ and $\A$, suppose $b>0$ and $f=0$.
+Complementary slackness implies $\xi_b=0$, so that
+the borrowing Euler equation determines consumption:
+\[
+    c_B:=(R_L\A)^{-1/\gamma}.
+\]
+The corresponding liquid asset holdings are obtained
+from \eqref{eq:liquidity-inversion}. Substituting these
+choices into the law of motion of the net financial payoff and solving
+for borrowing gives
+\[
+    b=
+    \frac{R_Dd(c_B;\A)+R_Mm(c_B;\A)-q'}{R_L}.
+\]
+Since borrowing must be strictly positive, this regime
+applies whenever $q'<R_Dd(c_B;\A)+R_Mm(c_B;\A)$ and the associated nonmonetary multipliers are
+\[
+    \xi_b=0,
+    \qquad
+    \xi_f=(R_L-R)\A>0.
+\]
+
+\subsection{Nonmonetary saving regime}
+
+Given $q'$ and $\A$, suppose $f>0$ and $b=0$.
+Complementary slackness implies $\xi_f=0$, so that
+the nonmonetary saving Euler equation determines consumption:
+\[
+    c_F:=(R\A)^{-1/\gamma}.
+\]
+The corresponding liquid asset holdings are obtained
+from \eqref{eq:liquidity-inversion}. Substituting these
+choices into the law of motion of the net financial payoff and solving
+for nonmonetary saving gives
+\[
+    f=
+    \frac{q'-R_Dd(c_F;\A)-R_Mm(c_F;\A)}{R}.
+\]
+Since nonmonetary saving must be strictly positive,
+this regime applies whenever
+$q'>R_Dd(c_F;\A)+R_Mm(c_F;\A)$.
+The associated nonmonetary multipliers are
+\[
+    \xi_f=0,
+    \qquad
+    \xi_b=(R_L-R)\A>0.
+\]
+
+\subsection{Liquidity-only regime}
+
+Given $q'$ and $\A$, suppose $f=b=0$.
+The nonmonetary multipliers satisfy $\xi_f\geq0,$ and $\xi_b\geq0$. Their nonnegativity implies
+\[
+    R\A\leq c^{-\gamma}\leq R_L\A
+    \quad\Longrightarrow\quad
+    c_B\leq c\leq c_F.
+\]
+The law of motion of the net financial payoff reduces to a scalar
+equation in consumption:
+\begin{equation}\label{eq:liquidity-root}
+    R_Dd(c;\A)+R_Mm(c;\A)-q'=0,
+    \qquad c\in[c_B,c_F].
+\end{equation}
+Continuity follows from the analytical expressions for
+$d(c;\A)$ and $m(c;\A)$. For given $\A$, an increase in
+consumption lowers its marginal utility and hence the
+opportunity cost of holding liquid assets. Total liquid
+asset demand increases, as does the share of the
+higher-return asset if returns differ. The liquid
+portfolio payoff is therefore strictly increasing in
+consumption, and a unique solution exists whenever
+\[
+    R_Dd(c_B;\A)+R_Mm(c_B;\A)
+    \leq q'\leq
+    R_Dd(c_F;\A)+R_Mm(c_F;\A).
+\]
+The corresponding liquid asset holdings are obtained
+from \eqref{eq:liquidity-inversion}, and the associated
+nonmonetary multipliers are
+\[
+    \xi_f=c^{-\gamma}-R\A,
+    \qquad
+    \xi_b=R_L\A-c^{-\gamma}.
+\]
+% ============================================================
+% D. NUMERICAL PAYOFF CONSTRAINTS
+% ============================================================
+
+\section{Optimality conditions at the numerical boundaries}
+\label{app:grid-constraints}
+
+The numerical solution restricts next-period payoffs to
+\[
+    q_{\mathrm{lo}}\leq q'\leq q_{\mathrm{hi}},
+    \qquad q_{\mathrm{lo}}>\qmin.
+\]
+
+For interior solutions, the first-order condition with respect to $q'$ implies $\psi=\A$. Substituting $\A$ for $\psi$ in the remaining optimality conditions determines household choices for a given $q'$, and the corresponding current payoff $q$ is recovered from the budget constraint. When a numerical payoff constraint binds, the interior condition $\psi=\A$ is replaced by an inequality and $\psi$ remains an unknown. Since both the current payoff $q$ and the constrained next-period payoff $q'$ are given, the budget constraint is now used to determine $\psi$ rather than $q$.
+
+The optimality conditions for $q'$ imply
+\[
+\begin{cases}
+    \psi\geq\A, & q'=q_{\mathrm{lo}},\\
+    \psi=\A, & q_{\mathrm{lo}}<q'<q_{\mathrm{hi}},\\
+    \psi\leq\A, & q'=q_{\mathrm{hi}}.
+\end{cases}
+\]
+For given $q$ and $q'$, the household optimality conditions express consumption, portfolio holdings and labor supply
+as functions of $\psi$. The remaining unknown $\psi$ is therefore determined by solving the scalar equation
+\[
+    c(\psi)+d(\psi)+m(\psi)+f(\psi)-b(\psi)
+    -we_jn(\psi)-q-\tau-T_h=0.
+\]
+The borrowing Kuhn--Tucker condition,
+$R_L\psi\geq c^{-\gamma}>0$, ensures $\psi>0$.
+Once $\psi$ is determined we obtain the constrained policy functions at $(q,s)$ and complete the EGM update
+for points outside the endogenous grid.
+
+\section{Derivation of bank optimality conditions}
+\label{app:bank}
+
+The bank's profit function, expressed in spreads and
+using the optimal balance-sheet composition, is
+\[
+    \PB
+    =
+    s_DD+s_LB
+    -\frac{\kappa_W}{2}\bigl[\max\{B-D,0\}\bigr]^2.
+\]
+The wholesale funding cost can be written as
+\[
+    \Phi(W)=
+    \begin{cases}
+        \dfrac{\kappa_W}{2}(B-D)^2, & B>D,\\[2mm]
+        0, & B\leq D.
+    \end{cases}
+\]
+Assuming differentiability of stationary deposit and
+loan demands, the corresponding derivatives are
+\[
+    \frac{\partial\Phi(W)}{\partial s_j}
+    =
+    \begin{cases}
+        \kappa_W(B-D)
+        \left(
+            \dfrac{\partial B}{\partial s_j}
+            -
+            \dfrac{\partial D}{\partial s_j}
+        \right), & B>D,\\[3mm]
+        0, & B\leq D,
+    \end{cases}
+    \qquad j\in\{D,L\}.
+\]
+At $B=D$, the derivatives from either funding regime
+coincide at zero. Since $W=\max\{B-D,0\}$, both cases can be expressed
+by a single derivative:
+\[
+    \frac{\partial\Phi(W)}{\partial s_j}
+    =
+    \kappa_W W
+    \left(
+        \frac{\partial B}{\partial s_j}
+        -
+        \frac{\partial D}{\partial s_j}
+    \right),
+    \qquad j\in\{D,L\}.
+\]
+
+Differentiating profits with respect to the two spreads
+gives the interior pricing conditions:
+\begin{align*}
+    0
+    &=
+    D+s_D\frac{\partial D}{\partial s_D}
+    +s_L\frac{\partial B}{\partial s_D}
+    -\kappa_W W
+    \left(
+        \frac{\partial B}{\partial s_D}
+        -
+        \frac{\partial D}{\partial s_D}
+    \right),
+    \\
+    0
+    &=
+    B+s_D\frac{\partial D}{\partial s_L}
+    +s_L\frac{\partial B}{\partial s_L}
+    -\kappa_W W
+    \left(
+        \frac{\partial B}{\partial s_L}
+        -
+        \frac{\partial D}{\partial s_L}
+    \right).
+\end{align*}
+Collecting terms,
+\begin{equation}
+\left\{
+\begin{aligned}
+    D
+    &=
+    -(s_D+\kappa_W W)\frac{\partial D}{\partial s_D}
+    -(s_L-\kappa_W W)\frac{\partial B}{\partial s_D},
+    \\[2mm]
+    B
+    &=
+    -(s_D+\kappa_W W)\frac{\partial D}{\partial s_L}
+    -(s_L-\kappa_W W)\frac{\partial B}{\partial s_L}.
+\end{aligned}
+\right.
+\end{equation}
+
+Since concavity of bank profits is not established,
+the first-order conditions alone are insufficient to
+establish profit maximization. Local optimality is
+assessed numerically as described in Section~2.
+
+\section{Derivation of public-sector budget conditions}
+\label{app:public-sector}
+
+\subsection{Government taxation}
+
+Under stationarity, the government budget constraint gives
+\[
+    B_{G,t}+T_G=RB_{G,t-1}
+    \quad\Longrightarrow\quad
+    \BG+T_G=R\BG   \quad\Longrightarrow\quad T_G=(R-1)\BG
+\]
+
+\subsection{Net seigniorage}
+
+Let $\mathcal{M}_t=P_tM_t$ denote nominal public money
+balances. Net seigniorage corresponds to the increase in the nominal stock of public money, net of interest payments on outstanding balances, expressed in real terms:
+\begin{align*}
+    S_{M,t}
+    &=
+    \frac{\mathcal{M}_t-(1+i_M)\mathcal{M}_{t-1}}{P_t}
+    \\
+    &=
+    M_t-\frac{1+i_M}{\Pi}M_{t-1}
+    \\
+    &=
+    M_t-R_M M_{t-1}.
+\end{align*}
+Since $M_t=M_{t-1}=M$ under stationarity,
+\[
+    S_M=(1-R_M)M
+\]
+Since the monetary experiment considers only nonpositive
+real returns on public money, the central bank never incurs losses in the economies considered.
+
+\section{Derivation of admissible equilibrium returns}
+\label{app:returns}
+
+First, if $F>0$, a positive mass of households holds
+nonmonetary assets. For these households, the saving
+Euler equation holds with equality, $c^{-\gamma}=R\A$.
+Substituting into the liquid asset optimality conditions
+gives
+\[
+    (R-R_D)\A=\chi\ell^{-\eta}\ell_d>0,
+    \qquad
+    (R-R_M)\A=\chi\ell^{-\eta}\ell_m>0.
+\]
+Since $\A>0$, positive aggregate nonmonetary saving
+implies
+\[
+    R_D<R,
+    \qquad R_M<R.
+\]
+
+Second, the nonmonetary saving condition holds for
+all households:
+\[
+    c(q,s)^{-\gamma}
+    \geq
+    \beta R
+    \mathbb{E}\left[
+        c(q'(q,s),s')^{-\gamma}\mid s
+    \right].
+\]
+Integrating over the stationary distribution gives
+\[
+    \int c(q,s)^{-\gamma}\,d\Gamma(q,s)
+    \geq
+    \beta R
+    \int \sum_{s'\in\Sset}
+    P_{s,s'}c(q'(q,s),s')^{-\gamma}\,d\Gamma(q,s).
+\]
+Under stationarity, the distribution of consumption
+is constant over time, and so is average marginal
+utility:
+\[
+    \int\sum_{s'\in\Sset}
+    P_{s,s'}c(q'(q,s),s')^{-\gamma}\,d\Gamma(q,s)
+    =
+    \int c(q,s)^{-\gamma}\,d\Gamma(q,s).
+\]
+Substituting into the integrated saving condition gives
+\[
+    (1-\beta R)\int c(q,s)^{-\gamma}\,d\Gamma(q,s)
+    \geq0.
+\]
+Provided the integral is finite and strictly positive,
+it follows that $R\leq1/\beta$. And if $B>0$, a positive mass of households borrows. For these households, the borrowing Euler equation implies $c^{-\gamma}=R_L\A>R\A$, so that the
+nonmonetary saving inequality holds strictly.
+The integrated inequality is therefore also strict,
+implying $R<1/\beta$.
+
+Combining these results with the bank's admissible
+pricing domain, $0<R_D<R<R_L$ and $R_L>1$, and the
+restriction $R_M>0$, equilibria with positive aggregate
+nonmonetary saving and borrowing satisfy
+\[
+\left\{
+\begin{aligned}
+    0&<R_D<R<R_L,\\
+    0&<R_M<R<1/\beta,\\
+    1&<R_L
+\end{aligned}
+\right.
+\]
+\section{Derivation of goods-market clearing}
+\label{app:goods}
+
+Integrating the household budget constraint over the
+stationary distribution and using
+$\int T_h\,d\Gamma=0$ gives
+\[
+    C+D+M+F-B
+    =
+    \int q\,d\Gamma+wL^s+\tau.
+\]
+By stationarity and the law of motion of the net financial payoff,
+\[
+    \int q\,d\Gamma
+    =
+    \int q'\,d\Gamma
+    =
+    R_DD+R_MM+RF-R_LB.
+\]
+Substituting and rearranging yields
+\begin{equation}\label{eq:aggregate-budget}
+    C=wL^s+\tau+(R_D-1)D+(R_M-1)M
+    +(R-1)F-(R_L-1)B.
+\end{equation}
+
+where
+\[
+    \tau=\PF+\PB+(1-R_M)M-(R-1)\BG, \qquad \PF=Y-wL^d,
+    \qquad
+    \PB=(R-R_D)D+(R_L-R)B-\Phi(W).
+\]
+
+Substituting into \eqref{eq:aggregate-budget} and
+collecting terms gives
+\[
+    C+\Phi(W)-Y
+    =
+    w(L^s-L^d)+(R-1)(D+F-B-\BG).
+\]
+
+Using the bank balance-sheet identity,
+$D-B=G_B-W$, this becomes
+\[
+    C+\Phi(W)-Y
+    =
+    w(L^s-L^d)+(R-1)(F+G_B-W-\BG).
+\] 
+
+Hence, under labor and nonmonetary debt market clearing,
+\[
+    C+\Phi(W)=Y.
+\]
+
+Goods-market clearing is therefore implied by the
+remaining equilibrium conditions and does not constitute
+an independent equation in the general-equilibrium
+system.
+\end{document}

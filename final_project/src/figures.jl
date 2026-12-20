@@ -1,79 +1,86 @@
-# Figures and tables of the write-up, written to output/ by the launch file.
-#
-# Every number that appears in the write-up is written here, to a .tex file that the write-up \input's.
-# Nothing is typed into the text by hand.
-
-"""
-    wealth_figure(lam, gri, path)
-
-Two panels: the distribution of wealth at the equilibrium, and its Lorenz curve.
-"""
-function wealth_figure(lam, gri, path)
-    lam_a = vec(sum(lam; dims=2))               # the marginal distribution over assets
-    pop, wealth, gini = lorenz_curve(lam, gri)
-    edges = collect(0.0:1.0:60.0)               # bins of width one, as in the session 6 figures
-    cdf = interp1(edges, gri.a, cumsum(lam_a))  # the distribution function, read off between grid points
-    cdf[1] = 0.0                                # the first bin includes the mass at the limit
-    mass = diff(cdf)
-    left = bar(
-        edges[1:(end - 1)] .+ 0.5,
-        mass;
-        bar_width=1.0,
-        color="#4c72b0",
-        linecolor="white",
-        linewidth=0.3,
+function rate_figure(rows, path)
+    im = [100 * r.iM for r in rows]
+    rstar = [100 * (r.R - 1) for r in rows]
+    fig = plot(
+        im,
+        rstar;
+        marker=:circle,
+        linewidth=2,
         legend=false,
-        xlims=(0, 60),
-        xlabel="assets a",
-        ylabel="share of households per unit of a",
-        title="Wealth distribution",
-        titlelocation=:left,
+        xticks=im,
+        xlabel="Nominal money remuneration (%)",
+        ylabel="Steady-state real interest rate (%)",
+        size=(600, 360),
     )
-    note = @sprintf("%.1f percent at a = 0", 100 * lam_a[1])
-    annotate!(left, 58, 0.95 * maximum(mass), text(note, 8, :right))
-    right = plot(
-        pop,
-        wealth;
-        color="#4c72b0",
-        label=@sprintf("Lorenz curve, Gini %.2f", gini),
-        xlabel="population share",
-        ylabel="wealth share",
-        title="Lorenz curve",
-        titlelocation=:left,
-        legend=:topleft,
-    )
-    plot!(right, [0, 1], [0, 1]; color="#999999", linewidth=0.8, label="equality")
-    fig = plot(left, right; layout=(1, 2), size=(640, 260), titlefontsize=10, guidefontsize=8, tickfontsize=7)
-    mkpath(dirname(path))
     savefig(fig, path)
     return nothing
 end
 
-"""
-    equilibrium_table(rows, path)
-
-A booktabs table from (label, value, format) rows, to be \\input into the write-up.
-"""
-function equilibrium_table(rows, path)
-    lines = ["\\begin{tabular}{lr}", "\\toprule", "Statistic & Value \\\\", "\\midrule"]
-    for (label, value, fmt) in rows
-        push!(lines, label * " & " * Printf.format(Printf.Format(fmt), value) * " \\\\")
-    end
-    append!(lines, ["\\bottomrule", "\\end{tabular}", ""])
-    mkpath(dirname(path))
-    write(path, join(lines, "\n"))
+function spread_figure(rows, path)
+    im = [100 * r.iM for r in rows]
+    fig = plot(
+        im,
+        [10000 * r.sD for r in rows];
+        marker=:circle,
+        linewidth=2,
+        label="Deposit spread",
+        xticks=im,
+        xlabel="Nominal money remuneration (%)",
+        ylabel="Spread (basis points)",
+        size=(600, 360),
+    )
+    plot!(fig, im, [10000 * r.sL for r in rows]; marker=:square, linewidth=2, label="Lending spread")
+    savefig(fig, path)
     return nothing
 end
 
-"""
-    numbers_file(numbers, path)
+# Write LaTeX tabular fragments.
+function tex_table(path, headers, rows; alignment="l" * repeat("r", length(headers) - 1))
+    open(path, "w") do io
+        println(io, "\\begin{tabular}{" * alignment * "}")
+        println(io, "\\toprule")
+        println(io, join(headers, " & "), " \\\\")
+        println(io, "\\midrule")
+        for row in rows
+            println(io, join(row, " & "), " \\\\")
+        end
+        println(io, "\\bottomrule")
+        return println(io, "\\end{tabular}")
+    end
+    return nothing
+end
 
-One LaTeX macro per number, so that the text of the write-up can cite results without retyping them.
-"""
-function numbers_file(numbers, path)
-    fmtval(v, fmt) = Printf.format(Printf.Format(fmt), v)
-    lines = ["\\newcommand{\\$name}{" * fmtval(v, fmt) * "}" for (name, v, fmt) in numbers]
-    mkpath(dirname(path))
-    write(path, join(lines, "\n") * "\n")
+# Percentage changes are undefined when the baseline level is zero.
+percentage_change(x, x0) = iszero(x0) ? "--" : @sprintf("%.2f", 100 * (x / x0 - 1))
+policy_header(r) = @sprintf("%.0f", 100 * r.iM) * raw"\%"
+
+function aggregate_table(rows, path)
+    measures = (
+        ("Deposits", :D),
+        ("Public money", :M),
+        ("Household bonds", :F),
+        ("Bank loans", :B),
+        ("Wholesale funding", :W),
+        ("Bank bonds", :GB),
+        ("Consumption", :C),
+        ("Hours", :N),
+        ("Effective labor", :L),
+        ("Output", :Y),
+        ("Bank profits", :PB),
+    )
+    headers = ["Aggregate", "Baseline", policy_header.(rows[2:end])...]
+    data = map(measures) do (label, key)
+        x0 = getproperty(first(rows), key)
+        changes = [percentage_change(getproperty(r, key), x0) for r in rows[2:end]]
+        return [label, @sprintf("%.4f", x0), changes...]
+    end
+    tex_table(path, headers, data)
+    return nothing
+end
+
+function make_outputs(out, rows)
+    rate_figure(rows, joinpath(out, "figures", "figure_interest_rate.pdf"))
+    spread_figure(rows, joinpath(out, "figures", "figure_bank_spreads.pdf"))
+    aggregate_table(rows, joinpath(out, "tables", "table_results.tex"))
     return nothing
 end
